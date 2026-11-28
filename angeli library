@@ -1018,6 +1018,7 @@ end
 
 function library.create_category(self: _runtime, name: string)
 	local runtime = self
+	local category_title = _tostring(name or 'category')
 
 	self._category_order = (self._category_order or 0) + 1
 	self._layout_order = 0
@@ -1026,10 +1027,10 @@ function library.create_category(self: _runtime, name: string)
 	local base_order = category_index * 1000
 
 	local category = create_label({
-		Name = name,
+		Name = category_title,
 		LayoutOrder = base_order,
 		Size = _new_udim2(1, 0, 0, category_index == 1 and 19 or 26),
-		Text = name:upper(),
+		Text = category_title:upper(),
 		TextSize = runtime._small_text_size + 1,
 		TextXAlignment = Enum.TextXAlignment.Left,
 		TextYAlignment = Enum.TextYAlignment.Bottom,
@@ -1041,7 +1042,7 @@ function library.create_category(self: _runtime, name: string)
 
 	local category_manager = {
 		_label = category,
-		_name = name,
+		_name = category_title,
 
 		_base_order = base_order,
 		_tab_count = 0,
@@ -1055,7 +1056,7 @@ function library.create_category(self: _runtime, name: string)
 
 	_insert(self._categories, category_manager)
 
-	local category_name = normalize_name(name)
+	local category_name = normalize_name(category_title)
 	self._category_registry[category_name] = self._category_registry[category_name] or {}
 	_insert(self._category_registry[category_name], category_manager)
 
